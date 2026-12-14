@@ -1,0 +1,4 @@
+modelo,auc_todas,sin_ocupacion_sector,sin_ingreso,sin_las_tres
+Random Forest,0.9494,0.925,0.9515,0.9099
+Gradient Boosting,0.9319,0.9021,0.9357,0.8784
+Regresión logística,0.9414,0.9111,0.9418,0.8996
