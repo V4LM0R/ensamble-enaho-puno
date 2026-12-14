@@ -1,0 +1,7 @@
+# Archivos nacionales de la ENAHO (muy pesados): se descargan según el README
+data/raw/Enaho*.csv
+data/raw/enaho*.csv
+data/raw/*.zip
+__pycache__/
+.venv/
+.ipynb_checkpoints/
