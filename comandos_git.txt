@@ -1,0 +1,45 @@
+# Ejecuta en la carpeta del proyecto (D:/ensamble-enaho-puno). Cada bloque es un commit.
+# Antes: borra de la carpeta los archivos viejos (ensamble_enaho_puno.py, resultados_modelos.csv, sensibilidad.csv).
+
+git init
+git branch -M main
+
+# 1
+git add README.md .gitignore requirements.txt
+git commit -m "chore: estructura inicial del proyecto, README y dependencias"
+
+# 2  (revisa que el CSV de Puno pese menos de 100 MB)
+git add data/raw/puno_enaho2023_modulo500.csv data/raw/906-Ficha.pdf
+git commit -m "data: microdatos ENAHO 2023 modulo 500 (Puno) y ficha tecnica"
+
+# 3
+git add src/comun.py
+git commit -m "feat: configuracion comun, preprocesamiento y definicion de modelos"
+
+# 4
+git add src/01_carga_limpieza.py data/processed/enaho_puno_informalidad.csv
+git commit -m "feat: carga, limpieza y construccion de variables"
+
+# 5
+git add src/02_eda.py figures/eda.png
+git commit -m "feat: analisis exploratorio de datos"
+
+# 6
+git add src/03_modelos.py results/resultados_modelos.csv
+git commit -m "feat: modelos base y de ensamble con validacion cruzada"
+
+# 7
+git add src/04_comparacion.py figures/comparacion_modelos.png figures/importancia_variables.png figures/matriz_confusion.png
+git commit -m "feat: comparacion de modelos, importancia de variables y matriz de confusion"
+
+# 8
+git add src/05_sensibilidad.py results/sensibilidad.csv
+git commit -m "feat: analisis de sensibilidad (variables ligadas a la definicion de informalidad)"
+
+# 9 (si cambiaste el README con tus conclusiones)
+git add -A
+git commit -m "docs: README final con hallazgos, limitaciones y reproduccion"
+
+# Subir: crea el repositorio PUBLICO vacio en github.com y luego
+git remote add origin https://github.com/TU_USUARIO/TU_REPOSITORIO.git
+git push -u origin main
